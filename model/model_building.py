@@ -31,6 +31,10 @@ selected_features = [
 
 X = X[selected_features]
 
+# Remove rows with missing values
+X = X.dropna()
+y = y[X.index]  # Make sure target aligns with features
+
 print(X.isnull().sum())
 
 # 0 = Malignant, 1 = Benign (already encoded)
